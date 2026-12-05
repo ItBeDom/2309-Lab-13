@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Membership Form</title>
+        <link rel="stylesheet" href="style.css">
+        <script>
+            
+            function doSubmit() {
+                if(validateText() == false) {
+                    alert("Required data missing in Step 1");
+                    return;
+                }
+                if(validateRadio() == false) {
+                    alert("Required data missing in Step 2");
+                    return;
+                }
+                alert("Your membership application has been submitted.");
+                return;
+            }
+
+            function validateText() {
+                let firstName = document.membershipForm.firstName.value;
+                if (firstName.length == 0) return false;
+                let lastName = document.membershipForm.lastName.value;
+                if (lastName.length == 0) return false;
+                let email = document.membershipForm.email.value;
+                if (email.length == 0) return false;
+                let password = document.membershipForm.password.value;
+                if (password.length == 0) return false;
+                return true;
+            }
+
+            function validateRadio() {
+                if(document.membershipForm.membershipType[0].checked) return true;
+                if(document.membershipForm.membershipType[1].checked) return true;
+                if(document.membershipForm.membershipType[2].checked) return true;
+                return false;
+            }
+        </script>
+    </head>
+    <body>
+        <form id="membershipForm">
+            <h1>Membership Registration</h1>
+            <div class="form-group">
+                <label for="firstName">First Name:</label>
+                <input type="text" id="firstName" name="firstName" required>
+            </div>
+            <div class="form-group">
+                <label for="lastName">Last Name:</label>
+                <input type="text" id="lastName" name="lastName" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Password:</label>
+                <input type="password" id="password" name="password" required>
+            </div>
+            <div class="form-group">
+                <Label>Membership Type:</Label>
+                <input type="radio" id="basic" name="membershipType" value="basic" required>
+                <label for="basic">Basic</label>
+                <input type="radio" id="premium" name="membershipType" value="premium">
+                <label for="premium">Premium</label>
+                <input type="radio" id="vip" name="membershipType" value="vip">
+                <label for="vip">VIP</label>
+            </div>
+            <button type="submit" onclick="doSubmit()">Register</button>
+        </form>
+    </body>
+</html>
